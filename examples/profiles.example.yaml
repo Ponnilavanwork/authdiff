@@ -1,0 +1,4 @@
+victim_headers:
+Authorization: "Bearer YOUR_VICTIM_TOKEN_HERE"
+attacker_headers:
+Authorization: "Bearer YOUR_ATTACKER_TOKEN_HERE"
