@@ -1,0 +1,4 @@
+GET /get?user_id=101 HTTP/1.1
+Host: httpbin.org
+User-Agent: AuthDiff/0.1
+Accept: application/json
