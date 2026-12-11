@@ -26,3 +26,8 @@ victim_headers:
   Authorization: "Bearer <victim_token>"
 attacker_headers:
   Authorization: "Bearer <attacker_token>"
+
+```
+
+## Disclaimer
+Built strictly for authorized penetration testing, bug bounty programs, and educational security research in isolated lab environments.
