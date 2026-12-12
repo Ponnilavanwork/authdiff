@@ -1,3 +1,4 @@
 httpx
 pyyaml
 rich
+pytest>=8.0.0
