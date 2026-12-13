@@ -62,3 +62,8 @@ def test_json_key_order_normalization():
     body_a = '{"b": 2, "a": 1}'
     body_b = '{"a": 1, "b": 2}'
     assert calculate_similarity(body_a, body_b) == 1.0
+
+def test_ignore_dynamic_json_keys():
+    victim_json = '{"user_id": 42, "email": "vip@corp.com", "meta": {"request_id": "req-111", "timestamp": 1700001}}'
+    attacker_json = '{"user_id": 42, "email": "vip@corp.com", "meta": {"request_id": "req-999", "timestamp": 1700099}}'
+    assert calculate_similarity(victim_json, attacker_json, ignore_keys={"request_id", "timestamp"}) == 1.0

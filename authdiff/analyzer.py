@@ -2,6 +2,7 @@ import difflib
 import json
 import re
 from dataclasses import dataclass
+from typing import Any, Optional, Set
 from authdiff.engine import ReplayBundle
 
 @dataclass
@@ -15,25 +16,46 @@ class AnalysisResult:
     verdict: str
     notes: str
 
-def normalize_body(text: str) -> str:
+def _strip_ignored_keys(obj: Any, ignore_keys: Set[str]) -> Any:
+    if isinstance(obj, dict):
+        return {
+            k: _strip_ignored_keys(v, ignore_keys)
+            for k, v in obj.items()
+            if k not in ignore_keys
+        }
+    if isinstance(obj, list):
+        return [_strip_ignored_keys(item, ignore_keys) for item in obj]
+    return obj
+
+def normalize_body(text: str, ignore_keys: Optional[Set[str]] = None) -> str:
     try:
         data = json.loads(text)
+        if ignore_keys:
+            data = _strip_ignored_keys(data, ignore_keys)
         return json.dumps(data, sort_keys=True)
     except Exception:
         return re.sub(r"\s+", " ", text).strip()
 
-def calculate_similarity(body_a: str, body_b: str) -> float:
-    norm_a = normalize_body(body_a)
-    norm_b = normalize_body(body_b)
+def calculate_similarity(
+    body_a: str, body_b: str, ignore_keys: Optional[Set[str]] = None
+) -> float:
+    norm_a = normalize_body(body_a, ignore_keys=ignore_keys)
+    norm_b = normalize_body(body_b, ignore_keys=ignore_keys)
     if not norm_a and not norm_b:
         return 1.0
     return round(difflib.SequenceMatcher(None, norm_a, norm_b).ratio(), 3)
 
-def evaluate_bundle(bundle: ReplayBundle) -> AnalysisResult:
-    sim = calculate_similarity(bundle.victim_body, bundle.attacker_body)
+def evaluate_bundle(
+    bundle: ReplayBundle, ignore_keys: Optional[Set[str]] = None
+) -> AnalysisResult:
+    sim = calculate_similarity(
+        bundle.victim_body, bundle.attacker_body, ignore_keys=ignore_keys
+    )
 
     if bundle.victim_status in (200, 201) and bundle.unauth_status in (200, 201):
-        unauth_sim = calculate_similarity(bundle.victim_body, bundle.unauth_body)
+        unauth_sim = calculate_similarity(
+            bundle.victim_body, bundle.unauth_body, ignore_keys=ignore_keys
+        )
         if unauth_sim > 0.85:
             return AnalysisResult(
                 bundle.endpoint, bundle.method, bundle.victim_status,
