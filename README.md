@@ -31,3 +31,11 @@ attacker_headers:
 
 ## Disclaimer
 Built strictly for authorized penetration testing, bug bounty programs, and educational security research in isolated lab environments.
+
+### Batch Scanning (Directory & Burp Suite XML)
+```bash
+# Scan all .txt / .req files inside a directory
+python3 -m authdiff.cli -d ./captured_requests/ -p examples/profiles.yaml
+
+# Scan items exported directly from Burp Suite ("Save items" -> XML)
+python3 -m authdiff.cli -x burp_export.xml -p examples/profiles.yaml --ignore-keys timestamp,request_id
