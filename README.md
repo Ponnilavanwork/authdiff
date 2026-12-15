@@ -39,3 +39,13 @@ python3 -m authdiff.cli -d ./captured_requests/ -p examples/profiles.yaml
 
 # Scan items exported directly from Burp Suite ("Save items" -> XML)
 python3 -m authdiff.cli -x burp_export.xml -p examples/profiles.yaml --ignore-keys timestamp,request_id
+
+### Batch Scanning (Directory & Burp Suite XML)
+```bash
+# Scan all .txt / .req files inside a directory
+authdiff -d ./captured_requests/ -p examples/profiles.yaml
+
+# Scan items exported directly from Burp Suite ("Save items" -> XML)
+authdiff -x burp_export.xml -p examples/profiles.yaml --ignore-keys timestamp,request_id
+
+```
