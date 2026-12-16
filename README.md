@@ -49,3 +49,11 @@ authdiff -d ./captured_requests/ -p examples/profiles.yaml
 authdiff -x burp_export.xml -p examples/profiles.yaml --ignore-keys timestamp,request_id
 
 ```
+
+### Exporting Reports (JSON & Markdown)
+```bash
+# Export machine-readable JSON findings
+authdiff -x burp_export.xml -p examples/profiles.yaml -o findings.json
+
+# Export a Markdown table ready for pentest or bug bounty reports
+authdiff -d ./captured_requests/ -p examples/profiles.yaml -o findings.md

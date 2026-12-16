@@ -2,7 +2,7 @@ import argparse
 from authdiff.parser import parse_raw_request, parse_request_dir, parse_burp_xml, load_profiles
 from authdiff.engine import execute_replays
 from authdiff.analyzer import evaluate_bundle
-from authdiff.reporter import print_report
+from authdiff.reporter import print_report, export_report
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="authdiff", description="Automated IDOR & Broken Access Control HTTP Replay Analyzer")
@@ -13,6 +13,7 @@ def main() -> None:
     parser.add_argument("-p", "--profiles", required=True, help="Path to YAML file with victim/attacker headers")
     parser.add_argument("--scheme", default="https", choices=["http", "https"], help="Default URL scheme (default: https)")
     parser.add_argument("--ignore-keys", default="", help="Comma-separated JSON keys to ignore before diffing")
+    parser.add_argument("-o", "--output", help="Export scan report to .json or .md file")
     args = parser.parse_args()
 
     ignore_keys = {k.strip() for k in args.ignore_keys.split(",") if k.strip()}
@@ -32,6 +33,8 @@ def main() -> None:
         for req in requests
     ]
     print_report(results)
+    if args.output:
+        export_report(results, args.output)
 
 if __name__ == "__main__":
     main()
