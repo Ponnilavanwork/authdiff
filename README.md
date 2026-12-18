@@ -1,4 +1,5 @@
 # AuthDiff
+![CI](https://github.com/Ponnilavanwork/authdiff/actions/workflows/ci.yml/badge.svg)
 
 **Automated HTTP Replay & Heuristic Diffing CLI for IDOR and Broken Access Control Detection.**
 
